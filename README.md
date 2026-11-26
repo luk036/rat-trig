@@ -1,6 +1,7 @@
-[![Project generated with PyScaffold](https://img.shields.io/badge/-PyScaffold-005CA0?logo=pyscaffold)](https://pyscaffold.org/)
 [![Documentation Status](https://readthedocs.org/projects/rat-trig/badge/?version=latest)](https://rat-trig.readthedocs.io/en/latest/?badge=latest)
-[![Coverage Status](https://coveralls.io/repos/github/luk036/rat-trig/badge.svg?branch=main)](https://coveralls.io/github/luk036/rat-trig?branch=main)
+[![codecov](https://codecov.io/gh/luk036/rat-trig/branch/main/graph/badge.svg)](https://codecov.io/gh/luk036/rat-trig)
+[![PyPI](https://img.shields.io/pypi/v/rat-trig.svg)](https://pypi.org/project/rat-trig/)
+[![Python](https://img.shields.io/badge/python-3.11%20%7C%203.12%20%7C%203.13-blue)](https://pypi.org/project/rat-trig/)
 
 # 📐 rat-trig
 
@@ -67,11 +68,11 @@ print(f"Quadrea: {A}")  # Output: 23/144
 
 ## Features
 
-- ✅ **Exact arithmetic** with `Fraction` support
-- ✅ **Multiple numeric types** - works with `int`, `float`, or `Fraction`
-- ✅ **99% test coverage** with comprehensive unit tests
-- ✅ **Type hints** throughout the codebase
-- ✅ **Well-documented** with docstrings and examples
+- **Exact arithmetic** with `Fraction` support
+- **Integer and rational inputs** — works with `int` and `Fraction`; floats are accepted but not exact
+- **100% test coverage** with unit and property-based tests
+- **Type hints** throughout the codebase (`py.typed`)
+- **Well documented** with doctest-backed examples
 
 ## Documentation
 
@@ -97,7 +98,7 @@ Contributions are welcome! Please see [CONTRIBUTING.md](CONTRIBUTING.md) for gui
 
 ## License
 
-MIT License - see [LICENSE](LICENSE) for details.
+MIT License - see [LICENSE.txt](https://github.com/luk036/rat-trig/blob/main/LICENSE.txt) for details.
 
 ## Acknowledgments
 

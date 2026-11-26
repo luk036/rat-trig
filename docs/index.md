@@ -1,16 +1,21 @@
 # rat-trig
 
-Rational Trigonometry
+**Exact rational trigonometry in Python.** Quadrance (squared distance) and
+spread (squared sine) replace distance and angle, so all computations stay
+rational — no square roots, no transcendental functions.
 
-## 👉 Note
+```{code-block} console
+pip install rat-trig
+```
 
-> This is the main page of your project's [Sphinx] documentation. It is
-> formatted in [Markdown]. Add additional pages by creating md-files in
-> `docs` or rst-files (formatted in [reStructuredText]) and adding links to
-> them in the `Contents` section below.
->
-> Please check [Sphinx] and [MyST] for more information
-> about how to document your project and how to configure your preferences.
+```{code-block} python
+from fractions import Fraction
+from rat_trig import archimedes, quad, spread
+
+quad([3, 4])                                  # 25
+spread([1, 2], [3, 4])                        # Fraction(4, 125)
+archimedes(Fraction(1, 2), Fraction(1, 4), Fraction(1, 6))  # Fraction(23, 144)
+```
 
 ## Contents
 
@@ -30,8 +35,3 @@ Module Reference <api/modules>
 - {ref}`genindex`
 - {ref}`modindex`
 - {ref}`search`
-
-[Sphinx]: http://www.sphinx-doc.org/
-[Markdown]: https://daringfireball.net/projects/markdown/
-[reStructuredText]: http://www.sphinx-doc.org/en/master/usage/restructuredtext/basics.html
-[MyST]: https://myst-parser.readthedocs.io/en/latest/

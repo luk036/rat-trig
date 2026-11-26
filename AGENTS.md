@@ -34,7 +34,7 @@ pre-commit run --all-files
 black .                # Format code (max line length: 120)
 isort .                # Sort imports
 flake8 .               # Lint (max line length: 120, ignores E203/W503)
-mypy .                 # Type check (Python 3.12)
+mypy src/rat_trig tests  # Type check (Python 3.12)
 ```
 
 ### Documentation
@@ -69,13 +69,13 @@ from rat_trig.trigonom import archimedes
 - **Required**: All function signatures must have type hints
 - **Custom types**: Define type aliases and TypeVars for clarity
 ```python
-NumType = TypeVar("NumType", int, Fraction, float)
-Numeric = Union[int, Fraction, float]
+NumType = TypeVar("NumType", int, Fraction)
+Numeric = Union[int, Fraction]
 
 def archimedes(q_1: Numeric, q_2: Numeric, q_3: Numeric) -> Numeric:
     ...
 ```
-- **Tests**: Type hints optional in test files (mypy ignores tests/)
+- **Tests**: Type hints optional in test files (mypy still checks them)
 
 ### Naming Conventions
 - **Functions/variables**: `snake_case` (e.g., `archimedes`, `cross`, `dot`)
@@ -106,7 +106,7 @@ def archimedes(q_1: Numeric, q_2: Numeric, q_3: Numeric) -> Numeric:
 - **Module docs**: Start with `"""` explaining the module's purpose
 
 ### Code Formatting
-- **Formatter**: Black (configured to max line length 120)
+- **Formatter**: Black (default formatting)
 - **Import sorter**: isort (compatible with Black)
 - **Line length**: 120 characters (enforced by flake8)
 - **Indentation**: 4 spaces (no tabs)
@@ -140,13 +140,10 @@ def test_archimedes() -> None:
     # Test with integers
     assert archimedes(2, 4, 6) == 32
 
-    # Test with floats
-    assert archimedes(2.0, 4.0, 6.0) == 32
-
     # Test with fractions
     assert archimedes(Fraction(1, 2), Fraction(1, 4), Fraction(1, 6)) == Fraction(23, 144)
 ```
-- **Multiple types**: Test with `int`, `float`, and `Fraction` for numeric functions
+- **Multiple types**: Test with `int` and `Fraction` for numeric functions
 - **Edge cases**: Test zero, negative values, and degenerate cases
 
 ### Pre-commit Hooks (Active)
@@ -165,19 +162,24 @@ def test_archimedes() -> None:
 - **pyproject.toml**: Build system (setuptools_scm)
 - **tox.ini**: Test environments (default, build, clean, docs, doctests)
 - **.pre-commit-config.yaml**: Pre-commit hooks configuration
-- **mypy.ini**: Type checking (Python 3.12, ignores errors in tests/)
+- **mypy.ini**: Type checking (Python 3.12; excludes build/dist/docs/experimental)
 - **.coveragerc**: Coverage reporting (excludes `__repr__`, debug code, assertions)
 
 ### Version Control
 - **SCM**: setuptools_scm for automatic versioning from git tags
 - **Version scheme**: `no-guess-dev` (from pyproject.toml)
-- **Branch**: Main development on `main` branch
+- **Branch**: Development on `dev`; releases are merged/tagged on `main`
+
+### CI
+- `ci.yml` builds the wheel once, tests it on Python 3.11/3.13 across Ubuntu,
+  macOS, and Windows, then runs coverage (95% floor) and lint/type-check jobs.
+- `python-publish.yml` publishes to PyPI when a GitHub release is published.
 
 ### Mathematical Conventions
 - **Rational trigonometry**: Uses rational numbers, avoid irrational values
 - **Quadrance**: Squared distance (q), not traditional distance
 - **Spread**: Squared sine of angle (s), not traditional angle
-- **Type support**: Functions accept `int`, `float`, or `Fraction` for precision
+- **Type support**: Functions accept `int` or `Fraction` for exactness
 - **Formulas**: Follow Wildberger's Rational Trigonometry formulas
 
 ## Notes for Agents
@@ -185,7 +187,7 @@ def test_archimedes() -> None:
 1. **Always run tests** after making changes to verify functionality
 2. **Use type hints** in all new functions (mypy will warn if missing)
 3. **Add docstrings** with examples for all public functions
-4. **Test with multiple numeric types** (int, float, Fraction) for mathematical functions
+4. **Test with multiple numeric types** (int, Fraction) for mathematical functions
 5. **Run pre-commit** before committing: `pre-commit run --all-files --show-diff-on-failure`
 6. **Build package** with `tox -e build` before releasing
 7. **Check coverage** with `pytest --cov` to ensure tests are comprehensive

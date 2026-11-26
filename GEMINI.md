@@ -10,10 +10,12 @@ The main logic is contained in `src/rat_trig/trigonom.py`, which includes functi
 
 ### Dependencies
 
-The project's dependencies are listed in `requirements/default.txt` and `requirements/test.txt`.
+The project has no runtime dependencies. Test and documentation dependencies
+are declared in `setup.cfg` (`[options.extras_require]`) and
+`docs/requirements.txt`:
 
-*   **Core:** `decorator`
-*   **Testing:** `pytest`, `pytest-benchmark`, `pytest-cov`, `coverage`
+*   **Testing:** `pytest`, `pytest-cov`, `hypothesis` (`pip install -e ".[testing]"`)
+*   **Documentation:** `sphinx`, `myst-parser`, `sphinxcontrib-svgbob` (`pip install -e ".[docs]"`)
 
 ### Building the Project
 

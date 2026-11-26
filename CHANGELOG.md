@@ -1,5 +1,21 @@
 # Changelog
 
+## Unreleased
+
+### Maintenance
+- **Packaging**: declared `python_requires >= 3.11`, expanded PyPI classifiers
+  and project URLs, and removed the PyScaffold `setup.py`/`requirements/`
+  leftovers. Add PyPI and Python-version badges to the README.
+- **CI**: added lint (pre-commit) and coverage/doctest jobs, dropped the no-op
+  `finalize` and duplicate tag-publish jobs, and added Python 3.13 to the test
+  matrix.
+- **Type checking**: `mypy` now checks the tests as well and excludes build
+  artifacts; `fail_under = 95` is enforced by coverage.
+- **Documentation**: replaced the PyScaffold boilerplate on the Sphinx landing
+  page and corrected the README (Codecov badge, exact int/Fraction inputs).
+- **Repository hygiene**: removed stale skeleton coverage exclusions, pytest
+  cache warnings, and local experiment caches.
+
 ## Version 0.5 (2026-11-20)
 
 ### Maintenance

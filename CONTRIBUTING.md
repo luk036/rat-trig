@@ -85,7 +85,7 @@ pip install -e .
 5. Install development dependencies and [pre-commit]:
 
 ```bash
-pip install -r requirements/test.txt
+pip install -e ".[testing]"
 pip install pre-commit
 pre-commit install
 ```

@@ -2,7 +2,6 @@
 [run]
 branch = True
 source = rat_trig
-omit = */skeleton.py
 
 [paths]
 source =
@@ -10,6 +9,8 @@ source =
     */site-packages/
 
 [report]
+# Keep the suite above the CI floor (the test suite is currently at 100%).
+fail_under = 95
 # Regexes for lines to exclude from consideration
 exclude_lines =
     # Have to re-enable the standard pragma
